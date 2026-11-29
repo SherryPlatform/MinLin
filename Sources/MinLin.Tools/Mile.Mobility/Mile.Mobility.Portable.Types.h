@@ -480,7 +480,7 @@ typedef struct _MO_GUID
 
 #ifndef MO_GET_ALIGNED_SIZE
 #define MO_GET_ALIGNED_SIZE(Size, Alignment) \
-    (((Size) + (Alignment) - 1) & ~((Alignment) - 1))
+    ((Size) + (((Alignment) - (Size)) & ((Alignment) - 1U)))
 #endif /* !MO_GET_ALIGNED_SIZE */
 
 #ifndef MO_GET_VARIABLE_ADDRESS
@@ -599,10 +599,10 @@ MO_EXTERN_C MO_VOID __cdecl __va_start(MO_VARIABLE_ARGUMENT_LIST*, ...);
 typedef __builtin_ms_va_list MO_VARIABLE_ARGUMENT_LIST;
 #define MO_VARIABLE_ARGUMENT_START(Marker, Parameter) \
     __builtin_ms_va_start(Marker, Parameter)
-#define MO_VARIABLE_ARGUMENT_READ(Marker, TYPE) ((TYPE)( \
+#define MO_VARIABLE_ARGUMENT_READ(Marker, TYPE) ( \
     (sizeof(TYPE) < sizeof(MO_UINTN)) \
-        ? __builtin_va_arg(Marker, MO_UINTN) \
-        : __builtin_va_arg(Marker, TYPE)))
+        ? (TYPE)(__builtin_va_arg(Marker, MO_UINTN)) \
+        : (TYPE)(__builtin_va_arg(Marker, TYPE)))
 #define MO_VARIABLE_ARGUMENT_END(Marker) \
     __builtin_ms_va_end(Marker)
 #define MO_VARIABLE_ARGUMENT_COPY(Destination, Source) \
@@ -611,10 +611,10 @@ typedef __builtin_ms_va_list MO_VARIABLE_ARGUMENT_LIST;
 typedef __builtin_va_list MO_VARIABLE_ARGUMENT_LIST;
 #define MO_VARIABLE_ARGUMENT_START(Marker, Parameter) \
     __builtin_va_start(Marker, Parameter)
-#define MO_VARIABLE_ARGUMENT_READ(Marker, TYPE) ((TYPE)( \
+#define MO_VARIABLE_ARGUMENT_READ(Marker, TYPE) ( \
     (sizeof(TYPE) < sizeof(MO_UINTN)) \
-        ? __builtin_va_arg(Marker, MO_UINTN) \
-        : __builtin_va_arg(Marker, TYPE)))
+        ? (TYPE)(__builtin_va_arg(Marker, MO_UINTN)) \
+        : (TYPE)(__builtin_va_arg(Marker, TYPE)))
 #define MO_VARIABLE_ARGUMENT_END(Marker) \
     __builtin_va_end(Marker)
 #define MO_VARIABLE_ARGUMENT_COPY(Destination, Source) \

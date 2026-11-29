@@ -687,4 +687,4 @@ MO_EXTERN_C MO_INTN MOAPI MoMileFixedIntegerSequenceCompare(
     _Mo_In_ MO_UINTN Left,
     _Mo_In_ MO_UINTN Right);
 
-#endif // !MILE_MOBILITY_UTILITIES_FIXEDINTEGER
+#endif /* !MILE_MOBILITY_UTILITIES_FIXEDINTEGER */
